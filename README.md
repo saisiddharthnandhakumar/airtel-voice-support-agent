@@ -46,7 +46,7 @@ Fill in `deck/values.json`, then run `./deck/build.sh` (macOS with Google Chrome
 
 ## Known limits
 
-- Tested on 7 web calls and in text chat, on mock data. Some failure cases have passed in chat only.
+- Tested on 8 web calls and in text chat, on mock data. Some failure cases have passed in chat only.
 
 ## Deck credits
 

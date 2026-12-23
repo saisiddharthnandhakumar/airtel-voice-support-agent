@@ -3,11 +3,11 @@
 **Buyer:** Head of Customer Support. **Job:** handle "my internet is not working" calls from start to a clear next step.
 
 ## Latency
-Median 551 ms and worst 1,556 ms per turn, over 60 turns in 7 web calls. This is the model's first word plus the first audio. It excludes the short wait to detect that the caller has stopped.
+Median 554 ms and worst 1,556 ms per turn, over 70 turns in 8 web calls. This is the model's first word plus the first audio. It excludes the short wait to detect that the caller has stopped.
 The telecom API answered direct requests in 0.15 to 0.34 seconds.
 
 ## Cost per call
-Bolna shows $0.06 per minute for this stack. A 3-minute call costs about Rs 17 at Rs 92 per $. The 7 test calls averaged 1 min 26 s and $0.09 each.
+Bolna shows $0.06 per minute for this stack. A 3-minute call costs about Rs 17 at Rs 92 per $. The 8 test calls averaged 1 min 27 s and $0.10 each.
 
 ## Business case
 | Item | Value | Basis |
@@ -24,7 +24,7 @@ Bolna shows $0.06 per minute for this stack. A 3-minute call costs about Rs 17 a
 4 weeks, one city. Go if at least 50% of calls are resolved without a human and there are zero verification breaches.
 
 ## Known limits
-- Tested on 7 web calls and in text chat, on mock data. Some failure cases have passed in chat only.
+- Tested on 8 web calls and in text chat, on mock data. Some failure cases have passed in chat only.
 - The handoff gives the reason and ends the call. No live person is connected in this demo.
 - English only.
 - Bolna retires gpt-4.1-mini on 31 December 2026. Rerun the eval set on the replacement model.

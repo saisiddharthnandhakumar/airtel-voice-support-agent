@@ -1,9 +1,9 @@
 {
   "section": "A",
   "web_call_link": "",
-  "recording_link": "",
-  "latency_median_ms": "551",
+  "recording_link": "https://drive.google.com/file/d/14sIwbat4zcpgjbX_CiGv6pUm3I38585a/view",
+  "latency_median_ms": "554",
   "latency_worst_ms": "1,556",
-  "turns": 60,
-  "voice_calls": 7
+  "turns": 70,
+  "voice_calls": 8
 }

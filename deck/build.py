@@ -40,11 +40,11 @@ tests = [('Line fault, to a ticket', 'v'), ('Area outage', 'vf'), ('Data used up
 def res(k): return ('Voice' if k[0] == 'v' else 'Chat') + (', after a fix' if 'f' in k else '')
 half = lambda t: '<table>' + ''.join(f'<tr><td>{a}</td><td>Pass</td><td>{res(b)}</td></tr>' for a, b in t) + '</table>'
 
-demo = [('Caller', 'No internet since morning.', ''), ('Asha', 'Your fiber box is not getting a signal. Please check that the green cable is tight.', '0:46'), ('Caller', 'Still not working.', ''), ('Asha', 'Shall I raise a ticket to fix this?', ''), ('Caller', 'Maybe.', ''), ('Asha', 'Please say yes if you want me to raise a ticket.', ''), ('Caller', 'Yes.', ''), ('Asha', 'I have raised ticket A T 4 1 1 0 3. Our team will act on it within 24 hours.', '1:37')]
-links = ''.join(f'<p><b>{n}</b><a href="{V[k]}">{V[k]}</a></p>' for k, n in [('recording_link', '60-second recording'), ('web_call_link', 'Talk to Asha')] if V[k])
+demo = [('Caller', 'No internet since morning.', ''), ('Asha', 'Your fiber box is not getting a signal. Please check that the green cable is tight at the box.', '0:44'), ('Caller', 'I checked. It’s still not working.', ''), ('Asha', 'You have no internet since morning, and checking the green cable did not help. Shall I raise a ticket?', ''), ('Caller', 'Yes please.', ''), ('Asha', 'Your ticket number is A. T. Four. Five. Five. Six. One. Our team will act on it within 24 hours.', '1:22'), ('Caller', 'No, that’s all. Thank you.', ''), ('Asha', 'Thank you for calling Airtel. Have a good day!', '1:37')]
+links = ''.join(f'<p><a href="{V[k]}">{n}</a><small>{V[k].replace("https://", "")}</small></p>' for k, n in [('recording_link', 'Hear this call'), ('web_call_link', 'Talk to Asha')] if V[k])
 
 S = [
-'<section class="cover"><img src="assets/cable.jpg" alt="Glowing strands of optical fibre"><div class="panel"><h1>“No internet.” Fault found in under a minute.</h1><p class="sub">Asha is a voice AI agent for Airtel internet support. In two test calls, every check was done within 46 seconds.</p>'
+'<section class="cover"><img src="assets/cable.jpg" alt="Glowing strands of optical fibre"><div class="panel"><h1>“No internet.” Fault found in under a minute.</h1><p class="sub">Asha is a voice AI agent for Airtel internet support. In three test calls, every check was done within 46 seconds.</p>'
 f'<p class="by"><b>Four-week pilot proposal for the Head of Customer Support</b>Saisiddharth Nandhakumar, Section {V["section"]}<br>Mesa School case study on mock data. Not affiliated with Airtel.</p></div>{LINE}</section>',
 
 slide('light prob', 'A dead line still needs a person to explain it',
@@ -58,9 +58,9 @@ slide('red why', 'When the internet fails, the phone still works',
   '<svg class="fan" viewBox="0 0 470 450"><path d="M-70 225 H110"/>' + ''.join(f'<path d="M110 225 C220 225 220 {y} 330 {y} H440"/><circle cx="440" cy="{y}" r="13"/>' for y in range(25, 440, 50)) + '</svg>'
   '<div class="reasons"><p><b>One cut, many calls</b>A fibre cut sends a whole area to the phone at once. AI answers those calls in parallel, day or night.</p><p><b>The checks follow rules</b>Data, then outage, then line test. Asha runs them in the same order on every call.</p><p><b>Why now</b>Speech and language models are now quick enough to run checks mid-call: half a second to start a reply in our tests, at about ₹17 for three minutes.</p></div>', ''),
 
-slide('dark demo', 'A real test call: “no internet” to ticket in 1:37',
+slide('dark demo', 'A real test call: “no internet” to ticket in 1:22',
   '<div class="chat">' + ''.join(f'<p class="{w.lower()}"><b>{w}</b><span>{t}</span><em>{m}</em></p>' for w, t, m in demo) + '</div>'
-  f'<div class="try"><h2>Try it live</h2>{links}<p><b>Say</b>“No internet since morning”</p><p><b>Mobile</b>91000 00204</p><p><b>Last four digits</b>3388</p><p class="note">“Maybe” is not a yes. Asha asks again before raising anything.</p></div>',
+  f'<div class="try"><h2>Hear it, then try it</h2>{links}<p><b>Say</b>“No internet since morning”</p><p><b>Mobile</b>91000 00204</p><p><b>Last four digits</b>3388</p></div>',
   src='Voice call on 23 December 2026, shortened. Times are from the start of the call. Mock customer and mock data.'),
 
 slide('light', 'One path to a ticket, three safe exits', flow + '<p class="lead">At any point, “I want a person” gets a two-line summary and the reason for the transfer. Then the call ends.</p>', ''),
@@ -112,7 +112,7 @@ svg text{font-family:Anek}
 .cut{position:absolute;left:0;bottom:36px;width:1280px;height:60px}.cut path{stroke:var(--red);stroke-width:12;fill:none}.cut .fray{stroke-width:5;stroke-linecap:round}.prob .src{width:780px;right:auto;bottom:6px}
 .why h1{font-size:66px}.fan{position:absolute;left:0;top:190px;width:470px;height:450px}.fan path{stroke:#fff;stroke-width:10;fill:none}.fan circle{fill:#fff}.reasons{margin-left:470px}.reasons p{font-size:25px;margin-bottom:28px}.reasons b{display:block;font-size:38px;line-height:1.15;margin-bottom:4px}
 .chat{width:750px;float:left}.chat p{display:grid;grid-template-columns:92px 1fr 64px;font-size:22px;line-height:1.28;padding:8px 16px;margin-bottom:6px}.chat .asha{background:var(--night2)}.chat em{font-style:normal;font-weight:700;text-align:right}
-.demo h1{margin-bottom:28px}.try{margin-left:798px;background:var(--red);padding:30px;height:452px}.try h2{margin-bottom:16px}.try p{margin-bottom:16px;font-size:26px;line-height:1.25;overflow-wrap:anywhere}.try b{display:block;font-size:18px;font-weight:600}.try a{color:#fff}.try .note{margin-top:20px;font-size:21px}
+.demo h1{margin-bottom:28px}.try{margin-left:798px;background:var(--red);padding:30px;height:452px}.try h2{margin-bottom:16px}.try p{margin-bottom:16px;font-size:26px;line-height:1.25;overflow-wrap:anywhere}.try b{display:block;font-size:18px;font-weight:600}.try a{color:#fff}.try a{font-size:30px;font-weight:700}.try small{font-size:15px;line-height:1.25;margin-top:4px}
 .flow{display:block;width:1152px;height:396px;overflow:visible;margin:62px 0 38px}.flow .r{stroke:var(--red);stroke-width:14;fill:none}.flow .k{stroke:var(--ink);stroke-width:6;fill:none}.flow circle{fill:var(--paper);stroke:var(--red);stroke-width:10}.flow rect{fill:var(--tone)}.flow .s{font-size:25px;font-weight:700}.flow .t{font-size:20px;font-weight:600}.flow .h{font-size:28px;font-weight:700}.flow .b{font-size:21px}
 .pipe{display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);color:#fff;padding:18px 24px;margin-bottom:16px}.pipe p{font-size:21px}.pipe b{display:block;font-size:28px;line-height:1.15}.hood h1{margin-bottom:26px}.hood td{padding:9px 18px;font-size:22px}.hood td:first-child{font-weight:700;width:210px}.hood td:nth-child(2){width:370px}.hood .lead{margin-top:14px;font-size:22px}
 .proof h1{margin-bottom:22px}.proof .nums{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:16px}.proof .nums p{font-size:21px}.proof .nums b{display:block;font-size:66px;line-height:1.02;font-stretch:88%;letter-spacing:-.02em}

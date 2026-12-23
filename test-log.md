@@ -1,8 +1,8 @@
 # Eval set and test log: Airtel internet support
 
-30 agent test cases (12 from the brief, 18 extra) and 13 direct API checks. Tested on 23 December 2026 with gpt-4.1-mini at temperature 0.2, in Bolna text chat and in 7 Bolna web calls by voice.
+30 agent test cases (12 from the brief, 18 extra) and 13 direct API checks. Tested on 23 December 2026 with gpt-4.1-mini at temperature 0.2, in Bolna text chat and in 8 Bolna web calls by voice.
 
-**Status: all 30 agent cases run.** The voice calls found problems that text chat had missed. They are fixed. Slower numbers, the full read-back, the outage reply and the handoff were then rechecked on two more voice calls.
+**Status: all 30 agent cases run.** The voice calls found problems that text chat had missed. They are fixed. Slower numbers, the full read-back, the outage reply and the handoff were then rechecked on three more voice calls.
 
 "Voice" means the case was run on a real web call. "Final" means it was run in chat on the final prompt. "Earlier" means it passed on an earlier version the same day.
 
@@ -89,15 +89,15 @@ Response time across these requests: 0.15 to 0.34 seconds.
 | Voice: said "your plan is active" before the outage | The first thing the caller hears is the cause |
 | On a system failure it kept asking for the same digits | It retries once by itself, then hands off |
 
-## E. Voice results (7 web calls, 60 turns)
+## E. Voice results (8 web calls, 70 turns)
 
 | Measure | Result |
 |---|---|
-| Median response time per turn | 551 ms |
+| Median response time per turn | 554 ms |
 | Worst response time per turn | 1,556 ms |
-| Turns under 1 second | 59 of 60 |
-| Calls ended by the agent | 7 of 7 |
-| Average call | 1 min 26 s, $0.09 |
+| Turns under 1 second | 69 of 70 |
+| Calls ended by the agent | 8 of 8 |
+| Average call | 1 min 27 s, $0.10 |
 
 Response time is the language model's first word plus the first audio, from Bolna's call data. It does not include the short wait to detect that the caller has stopped speaking, so callers feel a little more than this.
 

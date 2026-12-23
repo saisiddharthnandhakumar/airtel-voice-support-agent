@@ -34,6 +34,7 @@ At any point the caller can ask for a person. The agent gives a two-line summary
 
 | Setting | Value | Why |
 |---|---|---|
+| Voice speed | 0.9 | Callers could not follow numbers at 1.0 |
 | Temperature | 0.2 | Fewer invented words |
 | Check-in message | 15 seconds of silence | The caller may be checking a cable |
 | Hang up on silence | 30 seconds | Bolna's maximum. The default, 15, is too short to check a cable |
@@ -45,9 +46,7 @@ Fill in `deck/values.json`, then run `./deck/build.sh` (macOS with Google Chrome
 
 ## Known limits
 
-- Tested in Bolna text chat. Voice latency is not measured yet.
+- Tested on 5 web calls and in text chat. The last fixes have not been repeated by voice.
 - The handoff ends the call after the reason. No live person is connected in this demo. A real rollout would route the call to Airtel's support queue.
-- The automatic hangup works in Bolna's text chat on all five handoff routes. It has not been checked on a voice call yet.
-- The slow-tool and failed-tool cases have not been run.
 - English only.
 - Bolna retires gpt-4.1-mini on 31 December 2026, so the agent needs a model change and a full rerun of the eval set.

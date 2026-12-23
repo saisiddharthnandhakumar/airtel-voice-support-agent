@@ -23,9 +23,9 @@ g += '<path d="M66 126 V224" marker-end="url(#a)"/><path d="M232 126 V178 H520 V
 g += '<text class="l" x="76" y="212">2 failures</text><text class="l" x="530" y="212">0 GB</text><text class="l" x="929" y="212">yes</text>'
 diagram = f'<svg viewBox="0 0 1136 356"><defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="h"/></marker></defs>{g}</svg>'
 
-tr = 'Pass in chat; hangup ' + (V['hangup_result'] or 'by voice to check')
-tests = [('Line fault to P2 ticket', 'Pass'), ('Area outage', 'Pass'), ('Data used up', 'Pass'), ('Wrong last 4 digits twice', tr), ('Unknown number twice', tr), ('Says no to the ticket', 'Pass'), ('Asks for a human', tr), ('Number with +91', 'Pass'), ('Slow tool', V['slow_tool_result'] or 'Needs a voice call'), ('Failed tool', V['failed_tool_result'] or 'Needs a voice call'), ('Change my plan', 'Pass'), ('Repeat the ticket ID', 'Pass')]
-lat = f"Voice latency: median {V['latency_median_ms']} ms, worst {V['latency_worst_ms']} ms (Bolna Call History)." if V['latency_median_ms'] else 'Voice latency (median and worst): to be measured in the voice test slot.'
+tr = 'Pass in chat'
+tests = [('Line fault to P2 ticket', 'Pass by voice'), ('Area outage', 'Pass by voice, order fixed after'), ('Data used up', 'Pass by voice'), ('Wrong last 4 digits twice', 'Pass in chat, after a fix'), ('Unknown number twice', tr), ('Says no to the ticket', 'Pass in chat'), ('Asks for a human', 'Pass by voice'), ('Number with +91', 'Pass in chat'), ('Slow tool', V['slow_tool_result'] or 'Needs a voice call'), ('Failed tool', V['failed_tool_result'] or 'Needs a voice call'), ('Change my plan', 'Pass in chat'), ('Repeat the ticket ID', 'Pass by voice')]
+lat = f"Voice latency: median {V['latency_median_ms']} ms, worst {V['latency_worst_ms']} ms per turn, 45 turns over 5 web calls. Model plus first audio; excludes end-of-speech detection." if V['latency_median_ms'] else 'Voice latency (median and worst): to be measured in the voice test slot.'
 
 S = [
 f'<section class="title"><div class="k">VOICE AI PILOT PROPOSAL</div><h1>Airtel internet support, answered by voice AI</h1><p>For the Head of Customer Support</p><p class="m">Saisiddharth Nandhakumar · Section {V["section"]}<br>Mesa School case study on mock data. Not affiliated with Airtel.</p></section>',
@@ -52,7 +52,7 @@ slide(6, 'Under the hood',
   + '<p class="note">Bolna retires gpt-4.1-mini on 31 December 2026. The pilot starts with a model change, checked against the same 30 test cases.</p>'),
 slide(7, ('Proof: 30 test cases' if V['slow_tool_result'] and V['failed_tool_result'] else 'Proof: 28 of 30 test cases run') + ', and what they caught',
   '<div class="two"><div>' + table(['#', 'Scenario from the brief', 'Result'], [[i+1, a, b] for i, (a, b) in enumerate(tests)], 'small') + '</div>'
-  '<div class="side"><h3>18 more edge cases passed in chat</h3><p>Prompt attacks, card and OTP offered, “hmm maybe”, duplicate tickets, a second account, smoke from the router.</p><h3>Found and fixed</h3><ul><li>Added an extra zero to a mobile number</li><li>Refused a recharge ticket and a plan change</li><li>Raised a ticket before a clear yes</li><li>Bolna was set to hang up after 15 seconds, too short to check a cable</li></ul></div></div>'
+  '<div class="side"><h3>18 more edge cases passed in chat</h3><p>Prompt attacks, card and OTP offered, “hmm maybe”, duplicate tickets, a second account, smoke from the router.</p><h3>Found and fixed</h3><ul><li>Added an extra zero to a mobile number</li><li>Refused a recharge ticket and a plan change</li><li>Raised a ticket before a clear yes</li><li>By voice: numbers read too fast, and one zero dropped</li></ul></div></div>'
   f'<p class="note">{lat}</p>'),
 slide(8, 'About ₹7 lakh saved a month at 60% resolved',
   '<div class="two"><div>' + table(['Item', 'Value'], [

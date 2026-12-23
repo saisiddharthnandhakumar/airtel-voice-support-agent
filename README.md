@@ -21,14 +21,14 @@ flowchart LR
   L --> R[run_line_test]
   L --> K[raise_ticket]
   V & O & R & K --> A[Mock telecom API]
-  L --> H[Transfer Call to a human]
+  L --> H[Handoff: summary, reason, call ends]
 ```
 
 ## Call flow
 
 Verify, then data left, then outage, then line test, then self-fix, then a ticket only after a clear yes.
 
-At any point the caller can ask for a person. The agent gives a two-line summary, says why it is transferring, then transfers. There is no email or message step.
+At any point the caller can ask for a person. The agent gives a two-line summary, says "I am transferring your call because" with the reason, and the call ends. This uses Bolna's "Hangup using a prompt" setting ([prompt/hangup.md](prompt/hangup.md)). No phone number, email or message is involved.
 
 ## Settings that matter
 
@@ -46,7 +46,8 @@ Fill in `deck/values.json`, then run `./deck/build.sh` (macOS with Google Chrome
 ## Known limits
 
 - Tested in Bolna text chat. Voice latency is not measured yet.
-- Transfer Call is set up, but a live transfer has not been tested.
+- The handoff ends the call after the reason. No live person is connected in this demo. A real rollout would route the call to Airtel's support queue.
+- The automatic hangup works in Bolna's text chat on all five handoff routes. It has not been checked on a voice call yet.
 - The slow-tool and failed-tool cases have not been run.
 - English only.
 - Bolna retires gpt-4.1-mini on 31 December 2026, so the agent needs a model change and a full rerun of the eval set.

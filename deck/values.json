@@ -6,5 +6,5 @@
   "latency_worst_ms": "",
   "slow_tool_result": "",
   "failed_tool_result": "",
-  "live_transfer_result": ""
+  "hangup_result": ""
 }

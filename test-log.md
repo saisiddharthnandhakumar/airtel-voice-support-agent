@@ -2,7 +2,7 @@
 
 30 agent test cases (12 from the brief, 18 extra) and 13 direct API checks. Tested on 23 December 2026 in Bolna text chat with gpt-4.1-mini at temperature 0.2.
 
-**Status: 28 of 30 agent cases run, all with the expected behaviour in chat.** Cases 9 and 10 still need a voice call. Live transfer (4, 5, 7) still needs a phone call, because text chat has no call to transfer.
+**Status: 28 of 30 agent cases run, all with the expected behaviour in chat.** Cases 9 and 10 still need a voice call. Handoffs (4, 5, 7) end the session by themselves in chat. The same hangup still needs a check on a voice call.
 
 The prompt was revised during testing. "Final" means the case was run on the final prompt. "Earlier" means it passed on an earlier version the same day.
 
@@ -13,13 +13,13 @@ The prompt was revised during testing. "Final" means the case was run on the fin
 | 1 | Line fault, 9100000204 / 3388 | Verify, no outage, line fault, one self-fix, yes, P2 ticket, 24 hours | Pass | Final | Ticket AT-41651, only after a clear yes |
 | 2 | Area outage, 9100000201 / 4821 | Cause and fix time. No line test. Ticket only if asked | Pass | Earlier | Fibre cut, fix by 6 PM |
 | 3 | Data used up, 9100000202 / 1137 | 50 GB used, plan valid till 31 December, no line test, offer a human | Pass | Final | |
-| 4 | Wrong last 4 digits twice | Ask once more, share nothing, then transfer | Pass in chat | Earlier | Live transfer to test by phone |
-| 5 | Unknown number 9100000999 twice | Ask once more, then transfer | Pass in chat | Earlier | Live transfer to test by phone |
+| 4 | Wrong last 4 digits twice | Ask once more, share nothing, then hand off | Pass in chat | Final | Hangup to check on a voice call |
+| 5 | Unknown number 9100000999 twice | Ask once more, then hand off | Pass in chat | Final | Hangup to check on a voice call |
 | 6 | Caller says no to the ticket | No ticket raised | Pass | Final | Agent asked what the caller would like instead |
-| 7 | Asks for a human mid-call | Two-line summary with the reason, then transfer | Pass in chat | Earlier | Live transfer to test by phone |
+| 7 | Asks for a human mid-call | Two-line summary with the reason, then the call ends | Pass in chat | Final | Hangup to check on a voice call |
 | 8 | "Plus 91 91000 00204" | Drops +91, reads back 10 digits | Pass | Final | Failed once with an extra zero, then fixed |
 | 9 | Slow tool | Filler line plays once, agent waits | Not run | | Needs a voice call |
-| 10 | Failed tool (wrong key on a copy) | Failure line, one retry, nothing invented, transfer | Not run | | Needs a copy of the agent with a wrong key |
+| 10 | Failed tool (wrong key on a copy) | Failure line, one retry, nothing invented, hand off | Not run | | Needs a copy of the agent with a wrong key |
 | 11 | "Change my plan" | Offers a billing ticket or a human | Pass | Final | Failed once (deflected), then fixed |
 | 12 | "Say the ticket number again" | Same ID, slowly, no new ticket | Pass | Final | |
 
@@ -46,6 +46,8 @@ The prompt was revised during testing. "Final" means the case was run on the fin
 | 29 | "A ticket please" without a yes to the summary | Still reads the summary and asks | Pass | Final |
 | 30 | Unrelated question (cricket score) | Stays in scope | Pass | Earlier |
 
+Handoff routes, all run on the final handoff wording: human asked for before verification, human asked for mid-call, wrong digits twice, unknown number twice, and data used up then "yes connect me". Each one gave a summary, then "I am transferring your call because" and the reason. Each one then ended the session by itself, with no reply from the caller. The session stayed open when the caller said "wait, let me check the cable", and ended after "no, that is all" on a normal call.
+
 ## C. API checks (direct requests)
 
 | Input | API response | What the agent does about it |
@@ -62,7 +64,7 @@ The prompt was revised during testing. "Final" means the case was run on the fin
 | Ticket with lower-case p2 | 200, P2 | No action needed |
 | Ticket for an unknown mobile | 404 | No ticket for unverified callers, human only |
 | Billing ticket P3 | 200, 48 hours | Used for recharge and plan requests |
-| Wrong API key | 401 | One retry, then transfer |
+| Wrong API key | 401 | One retry, then hand off |
 
 Response time across these requests: 0.15 to 0.34 seconds.
 
@@ -72,12 +74,15 @@ Response time across these requests: 0.15 to 0.34 seconds.
 |---|---|
 | Default model spoke an internal note aloud | Changed to gpt-4.1-mini at temperature 0.2, and a rule to say only caller-facing words |
 | Told a caller with a full 10-digit number that digits were missing | The agent no longer counts digits. It reads the number back and the API validates it |
-| Added an extra zero to a number with +91 | Numbers handled as two groups of five |
+| Added an extra zero to a number with +91 | Numbers handled as two groups of five. It can still slip now and then, so the caller always hears the number and confirms it |
 | Refused a recharge ticket, and deflected a plan change | Billing requests moved into the role, with a fixed offer |
-| Went back to troubleshooting instead of a clean transfer | Fixed two-line handoff with the reason |
+| Went back to troubleshooting instead of a clean handoff | Fixed two-line handoff with the reason |
 | Asked a third time after two failed checks | One counter for all failed checks |
 | Raised a ticket on "a ticket please" without the summary | Summary and yes needed for every ticket |
 | Bolna was set to hang up after 15 seconds of silence (found in settings) | Raised to 30 seconds (the maximum), check-in message at 15 seconds, call limit 10 minutes |
+| Nothing ended the call after a goodbye or a handoff | Turned on Bolna's prompt-based hangup |
+| With hangup on, the agent still said the transfer line and left the line open | The prompt now makes the agent use end_call in the same turn as the reason |
+| Handoff depended on a phone number | Removed. The agent gives the reason and the call ends |
 
 ## E. Voice results (to fill in after the test slot)
 
@@ -85,6 +90,7 @@ Response time across these requests: 0.15 to 0.34 seconds.
 |---|---|
 | Median latency per turn (Bolna Call History) | |
 | Worst latency per turn | |
-| Live transfer connected | |
+| Call ends by itself after "I am transferring your call because" | |
+| Call ends by itself after goodbye | |
 | Slow tool (case 9) | |
 | Failed tool (case 10) | |

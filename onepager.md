@@ -24,7 +24,8 @@ Bolna shows $0.06 per minute for this stack. A 3-minute call costs about Rs 17 a
 4 weeks, one city. Go if at least 50% of calls are resolved without a human and there are zero verification breaches.
 
 ## Known limits
-- Tested in text chat so far. Voice, live transfer, slow-tool and failed-tool cases are still to run.
+- Tested in text chat so far. Voice, hangup on a real call, slow-tool and failed-tool cases are still to run.
+- The handoff gives the reason and ends the call. No live person is connected in this demo.
 - English only.
 - Bolna retires gpt-4.1-mini on 31 December 2026. Rerun the eval set on the replacement model.
 

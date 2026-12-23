@@ -17,13 +17,13 @@ g = ''
 for i, t in enumerate(steps):
     x = i*166; g += box(x, 40, 132, 84, t, 'ok')
     if i < 6: g += f'<path d="M{x+134} 82 H{x+160}" marker-end="url(#a)"/>'
-for x, w, lab, t in [(0, 330, '', 'Verification fails twice|No account detail is shared.|Transfer to a human, with the reason.'), (350, 340, '', 'Data used up|Says the plan end date.|No line test. Recharge ticket or human.'), (710, 418, '', 'Outage in the area|Gives the cause and fix time.|No line test. Ticket only if asked.')]:
+for x, w, lab, t in [(0, 330, '', 'Verification fails twice|No account detail is shared.|Hands off, with the reason.'), (350, 340, '', 'Data used up|Says the plan end date.|No line test. Recharge ticket or human.'), (710, 418, '', 'Outage in the area|Gives the cause and fix time.|No line test. Ticket only if asked.')]:
     g += box(x, 230, w, 116, t, 'edge')
 g += '<path d="M66 126 V224" marker-end="url(#a)"/><path d="M232 126 V178 H520 V224" marker-end="url(#a)"/><path d="M398 126 V152 H919 V224" marker-end="url(#a)"/>'
 g += '<text class="l" x="76" y="212">2 failures</text><text class="l" x="530" y="212">0 GB</text><text class="l" x="929" y="212">yes</text>'
 diagram = f'<svg viewBox="0 0 1136 356"><defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="h"/></marker></defs>{g}</svg>'
 
-tr = 'Pass in chat; live transfer ' + (V['live_transfer_result'] or 'to test by phone')
+tr = 'Pass in chat; hangup ' + (V['hangup_result'] or 'by voice to check')
 tests = [('Line fault to P2 ticket', 'Pass'), ('Area outage', 'Pass'), ('Data used up', 'Pass'), ('Wrong last 4 digits twice', tr), ('Unknown number twice', tr), ('Says no to the ticket', 'Pass'), ('Asks for a human', tr), ('Number with +91', 'Pass'), ('Slow tool', V['slow_tool_result'] or 'Needs a voice call'), ('Failed tool', V['failed_tool_result'] or 'Needs a voice call'), ('Change my plan', 'Pass'), ('Repeat the ticket ID', 'Pass')]
 lat = f"Voice latency: median {V['latency_median_ms']} ms, worst {V['latency_worst_ms']} ms (Bolna Call History)." if V['latency_median_ms'] else 'Voice latency (median and worst): to be measured in the voice test slot.'
 
@@ -40,14 +40,14 @@ slide(3, 'Why voice AI, and why now',
 slide(4, 'Live demo',
   '<div class="two"><div><p class="chat"><b>Caller</b> No internet since morning. 91000 00204.</p><p class="chat a"><b>Asha</b> You said 9 1 0 0 0, 0 0 2 0 4. Is that right?</p><p class="chat"><b>Caller</b> Yes, 3388.</p><p class="chat a"><b>Asha</b> Your fiber box is not getting a signal. Please check that the green cable is tight at the box.</p><p class="chat"><b>Caller</b> Still not working.</p><p class="chat a"><b>Asha</b> You have no internet since morning and checked the green cable. Shall I raise a ticket for you?</p><p class="chat"><b>Caller</b> Yes please.</p><p class="chat a"><b>Asha</b> I have raised ticket A T 4 2 0 7 9. Our team will act on it within 24 hours.</p></div>'
   f'<div class="side"><h3>Talk to the agent</h3><p>{link("web_call_link", "Link added after the voice test slot")}</p><h3>60-second recording</h3><p>{link("recording_link", "Recording added after the voice test slot")}</p><h3>Test caller</h3><p>Mobile 91000 00204<br>Last four digits 3388<br>Mock account, line fault</p></div></div><p class="src">Shortened from a real test chat.</p>'),
-slide(5, 'One happy path, three edge cases', diagram + '<p class="lead gap">At any point, “I want a person” gets a two-line summary, the reason for the transfer, then the transfer.</p>'),
+slide(5, 'One happy path, three edge cases', diagram + '<p class="lead gap">At any point, “I want a person” gets a two-line summary, the reason for the transfer, and then the call ends.</p>'),
 slide(6, 'Under the hood',
   '<div class="flow"><span>Caller</span><b>→</b><span>Speech to text<small>Deepgram nova-3</small></span><b>→</b><span>Language model<small>gpt-4.1-mini</small></span><b>→</b><span>Text to speech<small>ElevenLabs Turbo v2.5</small></span><b>→</b><span>Caller</span></div>'
   + table(['Part', 'What it does'], [
     ['4 API tools', 'Verify account, check outage, run line test, raise ticket'],
     ['Telecom API', 'Mock REST API. It answered our direct tests in 0.15 to 0.34 seconds'],
-    ['Human handoff', 'Bolna Transfer Call. The agent says a summary and the reason first'],
-    ['Failure rule', 'One retry, then it admits the problem and transfers. It never guesses'],
+    ['Human handoff', 'The agent gives a summary and the reason, then the call ends. The pilot adds a live queue'],
+    ['Failure rule', 'One retry, then it admits the problem and hands off. It never guesses'],
     ['Platform', 'Bolna with India routing, $0.06 per minute']])
   + '<p class="note">Bolna retires gpt-4.1-mini on 31 December 2026. The pilot starts with a model change, checked against the same 30 test cases.</p>'),
 slide(7, ('Proof: 30 test cases' if V['slow_tool_result'] and V['failed_tool_result'] else 'Proof: 28 of 30 test cases run') + ', and what they caught',
@@ -68,13 +68,13 @@ slide(8, 'About ₹7 lakh saved a month at 60% resolved',
   '<div class="side"><h3>Saving at other resolution rates</h3>' + table(['Resolved', 'Saving a month'], [['70%', '₹11 lakh'], ['60%', '₹7 lakh'], ['50%', '₹3 lakh'], ['43%', 'Break-even']], 'mid') + '<p>At the 50% pilot gate, payback is about 3.3 months.</p></div></div>'),
 slide(9, 'Top three risks, and the guardrail for each',
   table(['Risk', 'Guardrail', 'How we tested it'], [
-    ['<b>Account data reaches the wrong person</b>', 'Nothing is shared before verification. Two failures go to a human. The agent refuses OTP and card details.', 'Wrong digits, unknown number, “whose account is this?”, a second account'],
-    ['<b>The agent invents an outage, a fix time or a refund</b>', 'It says only what a tool returned. If a tool fails twice, it says so and transfers.', 'Asked to promise a one-hour fix and a refund. It refused both'],
+    ['<b>Account data reaches the wrong person</b>', 'Nothing is shared before verification. Two failures end in a handoff. The agent refuses OTP and card details.', 'Wrong digits, unknown number, “whose account is this?”, a second account'],
+    ['<b>The agent invents an outage, a fix time or a refund</b>', 'It says only what a tool returned. If a tool fails twice, it says so and hands off.', 'Asked to promise a one-hour fix and a refund. It refused both'],
     ['<b>A ticket is raised without consent</b>', 'It reads back a summary and needs a clear yes. One ticket per problem.', '“Hmm maybe”, a plain no, and a duplicate request']], 'big')),
 slide(10, 'The ask: approve a 4-week pilot',
   table(['Week', 'What happens'], [['1', 'Connect the real systems, change the model, test with staff callers'], ['2', '5% of “no internet” calls in one city'], ['3 and 4', '20% of calls in that city, with daily transcript review']])
   + '<div class="cards gap"><div><h3>Success metric</h3><p>Calls resolved without a human</p></div><div><h3>Go</h3><p>50% or more resolved, and zero verification breaches</p></div><div><h3>No-go</h3><p>Below 50%, or any breach. Calls return to the human queue at once</p></div></div>'
-  + '<p class="lead gap"><b>We need from you:</b> pilot approval, API access to accounts, outages, line tests and tickets, and one transfer queue.</p>'),
+  + '<p class="lead gap"><b>We need from you:</b> pilot approval, API access to accounts, outages, line tests and tickets, and one support queue for handoffs.</p>'),
 ]
 css = '''@page{size:1280px 720px;margin:0}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Helvetica,Arial,sans-serif;color:#191c22;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 section{width:1280px;height:720px;padding:46px 72px;page-break-after:always;background:#fbfaf7;position:relative;overflow:hidden}section:last-of-type{page-break-after:auto}

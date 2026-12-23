@@ -21,7 +21,7 @@ flowchart LR
   L --> R[run_line_test]
   L --> K[raise_ticket]
   V & O & R & K --> A[Mock telecom API]
-  L -. planned .-> H[Transfer Call to a human]
+  L --> H[Transfer Call to a human]
 ```
 
 ## Call flow
@@ -30,6 +30,6 @@ Verify, then data left, then outage, then line test, then self-fix, then a ticke
 
 ## Known limits
 
-- Transfer Call is not connected yet.
+- Transfer Call is configured; a live transfer has not been verified (text chat cannot place one).
 - Tests so far were run in Bolna text chat, not voice.
 - Slow-tool and failed-tool cases have not been run.

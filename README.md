@@ -7,7 +7,7 @@ Inbound agent for "my internet is not working" calls: it verifies the caller, fi
 - Agent: Bolna, ID `8e07198c-cba4-48d0-afea-aa4fb9c50201`
 - Prompt: [prompt/system.md](prompt/system.md)
 - Tools: [tools/](tools/) (the class key is replaced with `<CLASS_KEY>`)
-- Test log: [test-log.md](test-log.md)
+- Eval set and test log: [test-log.md](test-log.md) or [eval-set.pdf](eval-set.pdf)
 - One-page note: [onepager.md](onepager.md)
 - Pitch deck: [deck/airtel-pitch.pdf](deck/airtel-pitch.pdf)
 
@@ -28,8 +28,25 @@ flowchart LR
 
 Verify, then data left, then outage, then line test, then self-fix, then a ticket only after a clear yes.
 
+At any point the caller can ask for a person. The agent gives a two-line summary, says why it is transferring, then transfers. There is no email or message step.
+
+## Settings that matter
+
+| Setting | Value | Why |
+|---|---|---|
+| Temperature | 0.2 | Fewer invented words |
+| Check-in message | 15 seconds of silence | The caller may be checking a cable |
+| Hang up on silence | 30 seconds | Bolna's maximum. The default, 15, is too short to check a cable |
+| Call limit | 10 minutes | Long enough for a self-fix |
+
+## Rebuild the deck
+
+Fill in `deck/values.json`, then run `./deck/build.sh` (macOS with Google Chrome).
+
 ## Known limits
 
-- Transfer Call is configured; a live transfer has not been verified (text chat cannot place one).
-- Tests so far were run in Bolna text chat, not voice.
-- Slow-tool and failed-tool cases have not been run.
+- Tested in Bolna text chat. Voice latency is not measured yet.
+- Transfer Call is set up, but a live transfer has not been tested.
+- The slow-tool and failed-tool cases have not been run.
+- English only.
+- Bolna retires gpt-4.1-mini on 31 December 2026, so the agent needs a model change and a full rerun of the eval set.

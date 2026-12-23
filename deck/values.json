@@ -2,9 +2,8 @@
   "section": "A",
   "web_call_link": "",
   "recording_link": "",
-  "latency_median_ms": "546",
+  "latency_median_ms": "551",
   "latency_worst_ms": "1,556",
-  "slow_tool_result": "Pass by voice",
-  "failed_tool_result": "Pass in chat, after a fix",
-  "hangup_result": "done"
+  "turns": 60,
+  "voice_calls": 7
 }

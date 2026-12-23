@@ -46,7 +46,13 @@ Fill in `deck/values.json`, then run `./deck/build.sh` (macOS with Google Chrome
 
 ## Known limits
 
-- Tested on 5 web calls and in text chat. The last fixes have not been repeated by voice.
+- Tested on 7 web calls and in text chat, on mock data. Some failure cases have passed in chat only.
+
+## Deck credits
+
+- "Fiber Optical Cable" by chaitawat, CC0, via Wikimedia Commons
+- "Fiber optic network installation technician on pole" by Domalchuk, CC BY 4.0, via Wikimedia Commons
+- Typeface: Anek Latin by Ek Type, SIL Open Font License
 - The handoff ends the call after the reason. No live person is connected in this demo. A real rollout would route the call to Airtel's support queue.
 - English only.
 - Bolna retires gpt-4.1-mini on 31 December 2026, so the agent needs a model change and a full rerun of the eval set.

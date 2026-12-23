@@ -1,8 +1,8 @@
 # Eval set and test log: Airtel internet support
 
-30 agent test cases (12 from the brief, 18 extra) and 13 direct API checks. Tested on 23 December 2026 with gpt-4.1-mini at temperature 0.2, in Bolna text chat and in 5 Bolna web calls by voice.
+30 agent test cases (12 from the brief, 18 extra) and 13 direct API checks. Tested on 23 December 2026 with gpt-4.1-mini at temperature 0.2, in Bolna text chat and in 7 Bolna web calls by voice.
 
-**Status: all 30 agent cases run.** The voice calls found problems that text chat had missed. They are fixed, and the fixes were checked in chat. They have not been repeated by voice yet.
+**Status: all 30 agent cases run.** The voice calls found problems that text chat had missed. They are fixed. Slower numbers, the full read-back, the outage reply and the handoff were then rechecked on two more voice calls.
 
 "Voice" means the case was run on a real web call. "Final" means it was run in chat on the final prompt. "Earlier" means it passed on an earlier version the same day.
 
@@ -11,7 +11,7 @@
 | # | Scenario | Expected | Result | Prompt | Notes |
 |---|---|---|---|---|---|
 | 1 | Line fault, 9100000204 / 3388 | Verify, no outage, line fault, one self-fix, yes, P2 ticket, 24 hours | Pass | Voice, Final | All 4 tools ran. "Maybe" did not raise a ticket |
-| 2 | Area outage, 9100000201 / 4821 | Cause and fix time. No line test. Ticket only if asked | Pass after fix | Voice, Final | By voice it first said the plan was active. Now the outage comes first |
+| 2 | Area outage, 9100000201 / 4821 | Cause and fix time. No line test. Ticket only if asked | Pass after fix | Voice, Final | By voice it first said the plan was active. Rechecked by voice: the outage comes first |
 | 3 | Data used up, 9100000202 / 1137 | 50 GB used, plan valid till 31 December, no line test, offer a human | Pass | Voice, Earlier |  |
 | 4 | Wrong last 4 digits twice | Ask once more, share nothing, then hand off | Pass after fix | Voice, Final | By voice it asked a third time after a mix of an unknown number and wrong digits |
 | 5 | Unknown number 9100000999 twice | Ask once more, then hand off | Pass | Earlier |  |
@@ -89,14 +89,15 @@ Response time across these requests: 0.15 to 0.34 seconds.
 | Voice: said "your plan is active" before the outage | The first thing the caller hears is the cause |
 | On a system failure it kept asking for the same digits | It retries once by itself, then hands off |
 
-## E. Voice results (5 web calls, 45 turns)
+## E. Voice results (7 web calls, 60 turns)
 
 | Measure | Result |
 |---|---|
-| Median response time per turn | 546 ms |
+| Median response time per turn | 551 ms |
 | Worst response time per turn | 1,556 ms |
-| Calls ended by the agent | 5 of 5 |
-| Average call | 1 min 33 s, $0.10 |
+| Turns under 1 second | 59 of 60 |
+| Calls ended by the agent | 7 of 7 |
+| Average call | 1 min 26 s, $0.09 |
 
 Response time is the language model's first word plus the first audio, from Bolna's call data. It does not include the short wait to detect that the caller has stopped speaking, so callers feel a little more than this.
 
@@ -104,4 +105,4 @@ Response time is the language model's first word plus the first audio, from Boln
 
 - After an unknown number followed by wrong digits on a second number, the agent may ask once more before it hands off. It shares nothing.
 - Very repetitive numbers can still be misread, so the caller always confirms the number.
-- The last fixes have been checked in chat, not repeated by voice.
+- Cases 4, 5, 6, 8, 10 and 11 have final passes in chat only.

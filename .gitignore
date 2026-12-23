@@ -1,0 +1,5 @@
+.env
+*.key
+.DS_Store
+CHECKLIST.md
+deck/deck.html

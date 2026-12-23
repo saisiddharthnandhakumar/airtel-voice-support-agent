@@ -1,0 +1,45 @@
+{
+  "name": "raise_ticket",
+  "description": "Call this only after you have read the summary back and the caller has said a clear yes. Use when the problem is not solved, or the caller asks for a technician or a billing ticket. Never call it twice in one call.",
+  "pre_call_message": "I am raising a ticket for our technical team now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "mobile": {
+        "type": "string",
+        "description": "Caller's 10-digit mobile number, digits only."
+      },
+      "issue": {
+        "type": "string",
+        "description": "One of: no_internet, slow_speed, no_signal, billing, other."
+      },
+      "priority": {
+        "type": "string",
+        "description": "P1, P2 or P3. Use recommended_priority from run_line_test, else P3."
+      },
+      "summary": {
+        "type": "string",
+        "description": "One or two sentences: what the caller said and what was tried."
+      }
+    },
+    "required": [
+      "mobile",
+      "issue",
+      "priority",
+      "summary"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "mobile": "%(mobile)s",
+      "issue": "%(issue)s",
+      "priority": "%(priority)s",
+      "summary": "%(summary)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/tickets",
+    "api_token": "Bearer <CLASS_KEY>",
+    "headers": {}
+  }
+}
